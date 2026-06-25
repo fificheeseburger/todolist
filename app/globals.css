@@ -1,0 +1,309 @@
+:root {
+  /* Figma brand palette (shared across themes) */
+  --fig-red: #f24e1e;
+  --fig-coral: #ff7262;
+  --fig-purple: #a259ff;
+  --fig-green: #0acf83;
+  --fig-blue: #1abcfe;
+
+  --accent: var(--fig-purple);
+  --accent-soft: rgba(162, 89, 255, 0.14);
+  --danger: #f24e1e;
+
+  /* Light theme surfaces */
+  --bg: #f7f6fb;
+  --card: #ffffff;
+  --text: #1c1733;
+  --muted: #8b87a3;
+  --line: #ececf3;
+  --pill-bg: #f3f2f8;
+  --shadow: 0 18px 50px rgba(40, 20, 80, 0.10);
+}
+
+[data-theme="dark"] {
+  --accent-soft: rgba(162, 89, 255, 0.22);
+  --bg: #14121c;
+  --card: #1d1a28;
+  --text: #f3f1fa;
+  --muted: #9a96ad;
+  --line: #2c2838;
+  --pill-bg: #262232;
+  --shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+}
+
+* { box-sizing: border-box; }
+
+html, body { padding: 0; margin: 0; }
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 48px 16px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.app {
+  width: 100%;
+  max-width: 520px;
+  background: var(--card);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+  padding: 30px;
+  transition: background 0.25s ease;
+}
+
+.app__header { margin-bottom: 24px; }
+
+.app__title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.dots {
+  display: inline-flex;
+  gap: 7px;
+}
+
+.dot {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dot--red { background: var(--fig-red); }
+.dot--coral { background: var(--fig-coral); }
+.dot--purple { background: var(--fig-purple); }
+.dot--green { background: var(--fig-green); }
+.dot--blue { background: var(--fig-blue); }
+
+.theme-toggle {
+  border: 1px solid var(--line);
+  background: var(--pill-bg);
+  color: var(--text);
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.theme-toggle:hover { transform: translateY(-1px); border-color: var(--accent); }
+.theme-toggle:active { transform: translateY(0); }
+
+.app__header h1 {
+  margin: 0;
+  font-size: 38px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  background: linear-gradient(95deg, var(--fig-red), var(--fig-purple) 55%, var(--fig-blue));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: var(--fig-purple);
+}
+
+.app__date {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+  min-height: 17px;
+}
+
+.add {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.add__input {
+  flex: 1;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.add__input::placeholder { color: var(--muted); }
+
+.add__input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.add__btn {
+  padding: 0 22px;
+  border: none;
+  border-radius: 14px;
+  background: var(--accent);
+  color: #fff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(162, 89, 255, 0.35);
+  transition: transform 0.15s, filter 0.15s, box-shadow 0.15s;
+}
+
+.add__btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+.add__btn:active { transform: translateY(0); filter: brightness(0.96); }
+
+.filters {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.filters__btn {
+  padding: 7px 16px;
+  border: none;
+  border-radius: 999px;
+  background: var(--pill-bg);
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, transform 0.15s;
+}
+
+.filters__btn:hover { transform: translateY(-1px); }
+
+.filters__btn[data-filter="all"].is-active { background: var(--accent-soft); color: var(--fig-purple); }
+.filters__btn[data-filter="active"].is-active { background: rgba(26, 188, 254, 0.16); color: var(--fig-blue); }
+.filters__btn[data-filter="completed"].is-active { background: rgba(10, 207, 131, 0.16); color: var(--fig-green); }
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 14px 4px;
+  border-bottom: 1px solid var(--line);
+}
+
+.item:last-child { border-bottom: none; }
+
+.item__check {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  border: 2px solid var(--line);
+  border-radius: 7px;
+  cursor: pointer;
+  position: relative;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.item__check:hover { border-color: var(--accent); }
+
+.item__check:checked {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.item__check:checked::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 2px;
+  width: 5px;
+  height: 10px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.item__text {
+  flex: 1;
+  font-size: 15px;
+  font-weight: 500;
+  word-break: break-word;
+}
+
+.item.is-done .item__text {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.item__delete {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 4px 9px;
+  border-radius: 9px;
+  opacity: 0;
+  transition: opacity 0.15s, color 0.15s, background 0.15s;
+}
+
+.item:hover .item__delete { opacity: 1; }
+.item__delete:hover { color: #fff; background: var(--danger); }
+
+.empty {
+  text-align: center;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 500;
+  padding: 30px 0;
+}
+
+.app__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.link {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.15s;
+}
+
+.link:hover { color: var(--danger); text-decoration: underline; }
+
+@media (max-width: 480px) {
+  .app { padding: 22px; }
+  .app__header h1 { font-size: 32px; }
+}
+
+/* Touch devices: keep the delete control visible since there's no hover. */
+@media (hover: none) {
+  .item__delete { opacity: 1; }
+}
